@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Only this site's own scripts may run, and data may only be sent to GitHub's API. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://api.github.com; img-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex">
+  <title>Admin: Time Table and Assignments</title>
+  <script src="js/theme.js"></script>
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/admin.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="top-inner">
+      <span class="brand">Admin</span>
+      <a class="button plain" href="./" target="_blank" rel="noopener">View site</a>
+      <button class="button" id="logout" type="button" hidden>Log out</button>
+      <button class="icon-button" id="theme" type="button"></button>
+    </div>
+  </header>
+
+  <main class="admin-main">
+    <noscript><p class="notice">The admin page needs JavaScript.</p></noscript>
+
+    <section class="login" id="login" hidden>
+      <h1>Log in</h1>
+      <p class="muted" id="repo-name"></p>
+      <form id="login-form">
+        <div class="field">
+          <label for="token">GitHub fine-grained token</label>
+          <input class="secret" id="token" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" required aria-describedby="token-hint login-error">
+          <p class="hint" id="token-hint">Kept only in this browser tab. It is removed when you log out or close the tab.</p>
+        </div>
+        <p class="error field" id="login-error" role="alert"></p>
+        <button class="button" id="login-button" type="submit">Log in</button>
+      </form>
+      <details class="field">
+        <summary>How to get a token</summary>
+        <ol>
+          <li>Sign in to GitHub with the account that owns this repository.</li>
+          <li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">New fine-grained token</a>, give it a name and choose an expiry date.</li>
+          <li>Under Repository access, choose “Only select repositories” and pick this site's repository.</li>
+          <li>Under Permissions, add the repository permission Contents and set it to “Read and write”.</li>
+          <li>Generate the token, copy it and paste it here.</li>
+        </ol>
+      </details>
+    </section>
+
+    <div id="tools" hidden>
+      <h1>Manage your class site</h1>
+      <p class="muted">Changes take a minute or so to appear on the student page.</p>
+
+      <section class="panel" aria-labelledby="timetables-title">
+        <h2 id="timetables-title">Timetables</h2>
+        <p class="muted">Best at 1920×1080. PNG, JPG or WebP, up to 25 MB.</p>
+        <div class="timetable-grid" id="timetable-grid"></div>
+      </section>
+
+      <section class="panel" id="editor" aria-labelledby="form-title">
+        <h2 id="form-title">Add an assignment</h2>
+        <form id="assignment-form">
+          <div class="form-grid">
+            <div class="field">
+              <label for="subject">Subject</label>
+              <input id="subject" list="subjects" maxlength="80" autocomplete="off" required>
+              <datalist id="subjects"></datalist>
+            </div>
+            <div class="field">
+              <label for="due">Due date</label>
+              <input id="due" type="date" required aria-describedby="due-hint">
+              <p class="hint" id="due-hint" role="status"></p>
+            </div>
+          </div>
+          <div class="field">
+            <label for="title">Title</label>
+            <input id="title" maxlength="200" autocomplete="off" required>
+          </div>
+          <fieldset class="field">
+            <legend>For batches</legend>
+            <div class="checks" id="batches"></div>
+          </fieldset>
+          <div class="field">
+            <label for="file">File (optional)</label>
+            <input id="file" type="file" aria-describedby="file-hint">
+            <p class="hint" id="file-hint">PDF, Office files, images, text or ZIP, up to 25 MB.</p>
+            <label class="check" id="remove-file-row" hidden><input id="remove-file" type="checkbox"> <span id="remove-file-label"></span></label>
+          </div>
+          <p class="error field" id="form-error" role="alert"></p>
+          <div class="actions">
+            <button class="button" id="save" type="submit">Add assignment</button>
+            <button class="button plain" id="cancel-edit" type="button" hidden>Cancel editing</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel" aria-labelledby="list-title">
+        <h2 id="list-title">All assignments</h2>
+        <ul class="assignments" id="list"></ul>
+      </section>
+    </div>
+  </main>
+
+  <div class="status" id="status" role="status" hidden>
+    <div class="status-row">
+      <p id="status-text"></p>
+      <button id="status-close" type="button">Dismiss</button>
+    </div>
+    <progress id="status-progress" max="1" aria-label="Upload progress" hidden></progress>
+  </div>
+
+  <dialog class="confirm" id="confirm" aria-labelledby="confirm-title">
+    <form method="dialog">
+      <h2 id="confirm-title">Delete this assignment?</h2>
+      <p id="confirm-text"></p>
+      <div class="actions">
+        <button class="button plain" value="cancel">Keep it</button>
+        <button class="button danger" value="delete">Delete</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>
