@@ -1,7 +1,7 @@
 // Site settings. This file is public: never put a token or password in it.
 export const SITE = {
   // Shown at the top of the student page.
-  className: "Our Class",
+  className: "Robotics and Automation 26-30 (SEM - II)",
 
   // Leave these blank on a normal https://NAME.github.io/REPO/ address: they
   // are worked out from the web address. Fill in owner and repo only if you
